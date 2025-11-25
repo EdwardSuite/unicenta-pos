@@ -32,6 +32,9 @@ public class StartPOS {
 
     public static void main(final String args[]) {
 
+        // Configurar español (Colombia) como idioma por defecto
+        java.util.Locale.setDefault(new java.util.Locale("es", "CO"));
+
         File configFile = (args.length > 0 ? new File(args[0]) : null);
         AppConfig config = new AppConfig(configFile);
         config.load();
@@ -50,8 +53,8 @@ public class StartPOS {
                     } catch (RemoteException | NotBoundException e) {
                         String msg = "Cannot start the application. Another instance is alreday running";
                         LOGGER.log(Level.WARNING, msg, e);
-                        //Open A Window a Present a message to User
-                        //Wait maximun 30 second and close
+                        // Open A Window a Present a message to User
+                        // Wait maximun 30 second and close
                         JOptionPane.showMessageDialog(null,
                                 msg,
                                 AppLocal.APP_NAME, JOptionPane.WARNING_MESSAGE);
@@ -66,15 +69,15 @@ public class StartPOS {
                     } catch (RemoteException | AlreadyBoundException e) {
                         String msg = "Cannot start the application. Cannot register a new instance";
                         LOGGER.log(Level.WARNING, msg, e);
-                        //Open A Window a Present a message to User
-                        //Wait maximun 30 second and close
+                        // Open A Window a Present a message to User
+                        // Wait maximun 30 second and close
                         JOptionPane.showMessageDialog(null,
                                 msg,
                                 AppLocal.APP_NAME, JOptionPane.WARNING_MESSAGE);
                         System.exit(-1001);
                     }
                 }
-                
+
                 rootframe.initFrame();
             }
         });

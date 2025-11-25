@@ -33,22 +33,22 @@ import javax.swing.JOptionPane;
  *
  * @author poolb
  */
-public class JPasswordDialog extends JEditorTextDialog{
-    
+public class JPasswordDialog extends JEditorTextDialog {
+
     public JPasswordDialog(Frame parent, boolean modal) {
         super(parent, modal);
         setupEditor();
     }
-    
-    public JPasswordDialog(java.awt.Dialog  parent, boolean modal) {
+
+    public JPasswordDialog(java.awt.Dialog parent, boolean modal) {
         super(parent, modal);
         setupEditor();
     }
-    
-    private void setupEditor(){
+
+    private void setupEditor() {
         this.setEditor(new JEditorPassword());
     }
-    
+
     public static String showEditor(Component parent, String title) {
         return showEditor(parent, title, null, null);
     }
@@ -58,40 +58,32 @@ public class JPasswordDialog extends JEditorTextDialog{
     }
 
     public static String showEditor(Component parent, String title, String message, Icon icon) {
-        
-        Window window = getWindow(parent);      
-        
-        JPasswordDialog dialog;
-        if (window instanceof Frame) { 
-            dialog = new JPasswordDialog((Frame) window, true);
-        } else {
-            dialog = new JPasswordDialog((Dialog) window, true);
-        }
-        
-        return showDialog(dialog, title, message, icon);
+        // Use the new simple password dialog that accepts keyboard input
+        return JSimplePasswordDialog.showDialog(parent, title, message, icon);
     }
 
     public static String changePassword(Component parent) {
         // Show the changePassword dialogs but do not check the old password
-        
-        String sPassword = JPasswordDialog.showEditor(parent,                 
-                AppLocal.getIntString("label.Password"), 
+
+        String sPassword = JPasswordDialog.showEditor(parent,
+                AppLocal.getIntString("label.Password"),
                 AppLocal.getIntString("label.passwordnew"),
                 new ImageIcon(Hashcypher.class.getResource("/com/openbravo/images/password.png")));
         if (sPassword != null) {
-            String sPassword2 = JPasswordDialog.showEditor(parent,                 
-                    AppLocal.getIntString("label.Password"), 
+            String sPassword2 = JPasswordDialog.showEditor(parent,
+                    AppLocal.getIntString("label.Password"),
                     AppLocal.getIntString("label.passwordrepeat"),
                     new ImageIcon(Hashcypher.class.getResource("/com/openbravo/images/password.png")));
             if (sPassword2 != null) {
                 if (sPassword.equals(sPassword2)) {
-                    return  Hashcypher.hashString(sPassword);
+                    return Hashcypher.hashString(sPassword);
                 } else {
-                    JOptionPane.showMessageDialog(parent, AppLocal.getIntString("message.changepassworddistinct"), AppLocal.getIntString("message.title"), JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(parent, AppLocal.getIntString("message.changepassworddistinct"),
+                            AppLocal.getIntString("message.title"), JOptionPane.WARNING_MESSAGE);
                 }
             }
-        }   
-        
+        }
+
         return null;
     }
 
@@ -102,17 +94,18 @@ public class JPasswordDialog extends JEditorTextDialog{
      * @return
      */
     public static String changePassword(Component parent, String sOldPassword) {
-        
-        String sPassword = JPasswordDialog.showEditor(parent,                 
-                AppLocal.getIntString("label.Password"), 
+
+        String sPassword = JPasswordDialog.showEditor(parent,
+                AppLocal.getIntString("label.Password"),
                 AppLocal.getIntString("label.passwordold"),
                 new ImageIcon(Hashcypher.class.getResource("/com/openbravo/images/password.png")));
         if (sPassword != null) {
             if (Hashcypher.authenticate(sPassword, sOldPassword)) {
-                return changePassword(parent);               
+                return changePassword(parent);
             } else {
-                JOptionPane.showMessageDialog(parent, AppLocal.getIntString("message.BadPassword"), AppLocal.getIntString("message.title"), JOptionPane.WARNING_MESSAGE);
-           }
+                JOptionPane.showMessageDialog(parent, AppLocal.getIntString("message.BadPassword"),
+                        AppLocal.getIntString("message.title"), JOptionPane.WARNING_MESSAGE);
+            }
         }
         return null;
     }

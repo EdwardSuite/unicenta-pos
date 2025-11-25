@@ -156,7 +156,7 @@ public class AppConfig implements AppProperties {
     /**
      * Update .properties resource key pair values
      *
-     * @param sKey key pair left side
+     * @param sKey   key pair left side
      * @param sValue key pair right side value
      */
     public void setProperty(String sKey, String sValue) {
@@ -183,13 +183,13 @@ public class AppConfig implements AppProperties {
     public synchronized static AppConfig getInstance() {
         AppConfig m_inst = m_instance;
 
-        //Double check locking pattern
-        //Check for the first time
+        // Double check locking pattern
+        // Check for the first time
         if (m_inst == null) {
 
             synchronized (AppConfig.class) {
                 m_inst = m_instance;
-                //if there is no instance available... create new one
+                // if there is no instance available... create new one
                 if (m_inst == null) {
                     m_instance = m_inst = new AppConfig(getDefaultConfigFile());
                 }
@@ -227,7 +227,7 @@ public class AppConfig implements AppProperties {
     public void load() {
         LOGGER.log(Level.INFO, "Try Loading configuration file: {0}", configfile.getAbsolutePath());
 
-        try ( InputStream in = new FileInputStream(configfile)) {
+        try (InputStream in = new FileInputStream(configfile)) {
             m_propsconfig.load(in);
         } catch (IOException e) {
             LOGGER.log(Level.WARNING, "IOException on load configuration file: " + configfile.getAbsolutePath(), e);
@@ -262,7 +262,7 @@ public class AppConfig implements AppProperties {
     public void save() throws IOException {
 
         LOGGER.log(Level.INFO, "Saving configuration to file: {0}", configfile.getAbsolutePath());
-        try ( OutputStream out = new FileOutputStream(configfile)) {
+        try (OutputStream out = new FileOutputStream(configfile)) {
             m_propsconfig.store(out, AppLocal.APP_NAME + ". Configuration file.");
         } catch (IOException ex) {
             LOGGER.log(Level.SEVERE, "Fail saving configuration to file: " + configfile.getAbsolutePath(), ex);
@@ -290,7 +290,7 @@ public class AppConfig implements AppProperties {
         propConfig.setProperty("db.engine", "");
         propConfig.setProperty("db.driver", "");
 
-// primary DB
+        // primary DB
         propConfig.setProperty("db.name", "Main DB");
         propConfig.setProperty("db.URL", "jdbc:hsqldb:file:~\\kriolopos\\");
         propConfig.setProperty("db.schema", "kriolopos");
@@ -298,24 +298,13 @@ public class AppConfig implements AppProperties {
         propConfig.setProperty("db.user", "kriolopos");
         propConfig.setProperty("db.password", "kriolopos");
 
-// secondary DB        
+        // secondary DB
         propConfig.setProperty("db1.name", "");
         propConfig.setProperty("db1.URL", "jdbc:mysql://localhost:3306/");
         propConfig.setProperty("db1.schema", "kriolopos");
         propConfig.setProperty("db1.options", "?zeroDateTimeBehavior=convertToNull");
         propConfig.setProperty("db1.user", "kriolopos");
         propConfig.setProperty("db1.password", "kriolopos");
-
-        propConfig.setProperty("machine.hostname", getLocalHostName());
-
-        Locale l = Locale.getDefault();
-        propConfig.setProperty("user.language", l.getLanguage());
-        propConfig.setProperty("user.country", l.getCountry());
-        propConfig.setProperty("user.variant", l.getVariant());
-
-        propConfig.setProperty("swing.defaultlaf", System.getProperty("swing.defaultlaf", "javax.swing.plaf.metal.MetalLookAndFeel"));
-
-        propConfig.setProperty("machine.printer", "screen");
         propConfig.setProperty("machine.printer.2", "Not defined");
         propConfig.setProperty("machine.printer.3", "Not defined");
         propConfig.setProperty("machine.printer.4", "Not defined");
@@ -385,11 +374,13 @@ public class AppConfig implements AppProperties {
                     UIManager.setLookAndFeel((LookAndFeel) laf);
                 }
             }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException | NoSuchMethodException | SecurityException | IllegalArgumentException | InvocationTargetException e) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                | UnsupportedLookAndFeelException | NoSuchMethodException | SecurityException | IllegalArgumentException
+                | InvocationTargetException e) {
             LOGGER.log(Level.WARNING, "Cannot set Look and Feel: " + lafClass, e);
         }
 
-        //Set I18n or Language 
+        // Set I18n or Language
         String slang = config.getProperty("user.language");
         String scountry = config.getProperty("user.country");
         String svariant = config.getProperty("user.variant");
@@ -397,7 +388,7 @@ public class AppConfig implements AppProperties {
             Locale.setDefault(new Locale(slang, scountry, svariant));
         }
 
-        //Set Format/Pattern for: Number, Date, Currency 
+        // Set Format/Pattern for: Number, Date, Currency
         Formats.setIntegerPattern(config.getProperty("format.integer"));
         Formats.setDoublePattern(config.getProperty("format.double"));
         Formats.setCurrencyPattern(config.getProperty("format.currency"));
@@ -424,8 +415,7 @@ class SortedStoreProperties extends Properties {
                     public int compare(Map.Entry<Object, Object> o1, Map.Entry<Object, Object> o2) {
                         return o1.getKey().toString().compareTo(o2.getKey().toString());
                     }
-                }
-                );
+                });
                 sortedSet.addAll(super.entrySet());
                 return sortedSet;
             }

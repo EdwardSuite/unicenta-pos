@@ -506,7 +506,7 @@ public class JRootApp extends JPanel implements AppView {
 
         appTitleLabel.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         appTitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        appTitleLabel.setText("Point of Sales (POS)");
+        appTitleLabel.setText("TousPOS");
         topPanel.add(appTitleLabel, java.awt.BorderLayout.CENTER);
 
         appPowerByLabel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);

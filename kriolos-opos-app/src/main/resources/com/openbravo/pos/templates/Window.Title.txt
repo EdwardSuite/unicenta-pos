@@ -1,1 +1,1 @@
-KriolOS POS - Open Source Point Of Sale
+TousPOS - Open Source Point Of Sale
